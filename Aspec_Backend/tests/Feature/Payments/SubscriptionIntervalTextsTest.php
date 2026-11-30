@@ -93,7 +93,7 @@ class SubscriptionIntervalTextsTest extends TestCase
 
         $text = $this->mailText((new ActivationLinkNotification)->toMail($user));
 
-        $this->assertStringContainsString("depois, a quota é de 20,00 € {$perPeriod}", $text);
+        $this->assertStringContainsString("Depois desse período, a quota é de 20,00 € {$perPeriod}", $text);
     }
 
     #[Test]

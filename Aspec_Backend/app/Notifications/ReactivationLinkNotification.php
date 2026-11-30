@@ -48,10 +48,10 @@ class ReactivationLinkNotification extends Notification implements ShouldQueue
         $mail = $notifiable->inactive_reason === InactiveReason::Cancelled
             ? $mail->subject('A sua subscrição ASPEC terminou')
                 ->line('A sua subscrição terminou e a conta está inativa.')
-                ->line("Pode reativá-la quando quiser: indique um cartão válido; a quota de {$this->formattedPrice()} € é cobrada de imediato (sem novo período experimental).")
+                ->line("Pode reativá-la quando quiser, indicando um cartão válido. A quota de {$this->formattedPrice()} € é cobrada de imediato, sem novo período experimental.")
             : $mail->subject('Reative a sua conta ASPEC')
                 ->line('A sua conta está inativa por falta de pagamento da quota.')
-                ->line("Para a reativar, indique um cartão válido; a quota de {$this->formattedPrice()} € é cobrada de imediato (sem novo período experimental).");
+                ->line("Para a reativar, indique um cartão válido. A quota de {$this->formattedPrice()} € é cobrada de imediato, sem novo período experimental.");
 
         return $mail
             ->action('Reativar conta', app(SubscriptionService::class)->activationUrl($notifiable))

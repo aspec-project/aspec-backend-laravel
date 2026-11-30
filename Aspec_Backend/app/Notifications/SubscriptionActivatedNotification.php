@@ -43,7 +43,7 @@ class SubscriptionActivatedNotification extends Notification implements ShouldQu
         $mail = $this->paymentMail($notifiable)->subject('A sua conta ASPEC está ativa');
 
         $mail = $this->trialEndsAt
-            ? $mail->line("Bem-vindo(a) à ASPEC! O período experimental termina a {$this->trialEndsAt->format('d/m/Y')}; nessa data é cobrada a primeira quota de {$this->formattedPrice()} €.")
+            ? $mail->line("Bem-vindo(a) à ASPEC! O período experimental termina a {$this->trialEndsAt->format('d/m/Y')}. Nessa data, é cobrada a primeira quota de {$this->formattedPrice()} €.")
             : $mail->line('A sua conta foi reativada. A quota foi cobrada e a fatura segue num email à parte.');
 
         return $mail->action('Iniciar sessão', rtrim(config('app.frontend_url'), '/').'/login');
