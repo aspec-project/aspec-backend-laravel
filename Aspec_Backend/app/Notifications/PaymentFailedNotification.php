@@ -48,7 +48,7 @@ class PaymentFailedNotification extends Notification implements ShouldQueue
         return $this->paymentMail($notifiable)
             ->subject('Não foi possível cobrar a quota ASPEC')
             ->line("Não conseguimos cobrar a quota {$interval} de {$this->formattedPrice()} €.")
-            ->line("A sua conta continua ativa até {$date}. Atualize o cartão até essa data para não perder o acesso; voltaremos a tentar a cobrança.")
+            ->line("A sua conta continua ativa até {$date}. Atualize o cartão até essa data para não perder o acesso. Entretanto, voltaremos a tentar a cobrança.")
             ->line("Depois de atualizar o cartão, carregue em 'Pagar valor em falta' para regularizar já.")
             ->action('Atualizar cartão', rtrim(config('app.frontend_url'), '/').'/conta/subscricao')
             ->line("Se a quota não for paga até {$date}, a conta fica inativa e deixa de aparecer no diretório.");
